@@ -29,13 +29,13 @@
     "watch": "tsc --build --watch",
     "lint": "eslint src/**/*.ts",
     "changeset-add": "changeset add",
-    "changeset-publish": "PATH=\"$PWD/scripts/changesets/wrap-staged:$PATH\" changeset publish",
+    "changeset-publish": "changeset publish",
     "changeset-check": "changeset status --verbose --since=origin/main"
   },
   "devDependencies": {
     "@apollo/server": "4.12.0",
-    "@changesets/changelog-github": "0.5.1",
-    "@changesets/cli": "2.29.2",
+    "@changesets/changelog-github": "2.0.1",
+    "@changesets/cli": "3.2.0",
     "@types/jest": "29.5.14",
     "@types/lodash.clonedeep": "4.5.9",
     "@types/lodash.isplainobject": "4.0.9",
