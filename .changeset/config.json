@@ -6,5 +6,6 @@
   ],
   "commit": false,
   "access": "public",
+  "stagedPublishing": true,
   "baseBranch": "main"
 }
