@@ -29,7 +29,7 @@
     "watch": "tsc --build --watch",
     "lint": "eslint src/**/*.ts",
     "changeset-add": "changeset add",
-    "changeset-publish": "changeset publish",
+    "changeset-publish": "PATH=\"$PWD/scripts/changesets/wrap-staged:$PATH\" changeset publish",
     "changeset-check": "changeset status --verbose --since=origin/main"
   },
   "devDependencies": {

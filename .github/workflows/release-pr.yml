@@ -5,24 +5,42 @@ on:
     branches:
       - main
 
+concurrency: ${{ github.workflow }}-${{ github.ref }}
+
+permissions: {}
+
 jobs:
   release:
     name: Release
     runs-on: ubuntu-latest
+    # Permissions necessary for Changesets to push a new branch and open PRs
+    # (for automated Version Packages PRs), and request an id-token for provenance.
+    permissions:
+      contents: write
+      pull-requests: write
+      id-token: write
     steps:
       - name: Checkout Repo
         uses: actions/checkout@v5
         with:
           # This makes Actions fetch all Git history so that Changesets can generate changelogs with the correct commits
           fetch-depth: 0
+          persist-credentials: false
 
-      - name: Setup Node.js 16.x
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 16.x
+          node-version: 24.x
+          registry-url: "https://registry.npmjs.org"
+          # deliberately not using a cache for action with elevated permissions
+          package-manager-cache: false
+
+      # `npm stage publish` (https://docs.npmjs.com/staged-publishing) requires
+      # npm >= 11.15.0. Node 24.x currently bundles at most 11.13.0, so upgrade.
+      - run: npm install -g npm@11.15.0
 
       - name: Install Dependencies
-        run: npm i
+        run: npm ci
 
       - name: Create Release Pull Request / NPM Publish
         uses: changesets/action@v1
@@ -30,4 +48,4 @@ jobs:
           publish: npm run changeset-publish
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_TOKEN: ""
