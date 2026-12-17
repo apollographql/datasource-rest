@@ -1,5 +1,11 @@
 # @apollo/datasource-rest
 
+## 6.5.0
+
+### Minor Changes
+
+- [#443](https://github.com/apollographql/datasource-rest/pull/443) [`15ff6ea`](https://github.com/apollographql/datasource-rest/commit/15ff6eaf37c92a235940f7b2fe2ed8869ddae60b) Thanks [@jerelmiller](https://github.com/jerelmiller)! - Add `graphql` v17 to the peer dependency range.
+
 ## 6.4.1
 
 ### Patch Changes
