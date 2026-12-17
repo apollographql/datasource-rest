@@ -34,8 +34,8 @@
   },
   "devDependencies": {
     "@apollo/server": "4.12.0",
-    "@changesets/changelog-github": "0.5.1",
-    "@changesets/cli": "2.29.2",
+    "@changesets/changelog-github": "2.0.1",
+    "@changesets/cli": "3.2.0",
     "@types/jest": "29.5.14",
     "@types/lodash.clonedeep": "4.5.9",
     "@types/lodash.isplainobject": "4.0.9",
@@ -69,7 +69,6 @@
     "graphql": "^16.5.0"
   },
   "volta": {
-    "node": "20.19.1",
-    "npm": "10.9.2"
+    "node": "24.14.1"
   }
 }
